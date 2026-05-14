@@ -1,0 +1,38 @@
+\documentclass[12pt,a4paper]{book}
+
+\input{preamble/packages.tex}
+\input{preamble/macros.tex}
+\input{preamble/environments.tex}
+
+\title{Introduction géométrique à la théorie classique des champs}
+\author{Jérémy Gerin}
+\date{\today}
+
+\begin{document}
+  \frontmatter
+  \maketitle
+  \newpage
+
+  \tableofcontents
+  \newpage
+
+  \mainmatter
+  
+  \input{content/groupe-algebre-lie.tex}
+  \input{content/fibrations.tex}
+  \input{content/theorie-classique-champs.tex}
+  \input{content/modele-standard.tex}
+
+  \backmatter
+  % --- Bibliographie ---
+  \chapter*{Bibliographie}
+  \addcontentsline{toc}{chapter}{Bibliographie}
+  \foreach \i in {1,...,\value{chapidx}} {
+    \expanded{\noexpand\printbibliography[
+      segment=\csname chap@seg@\i\endcsname,
+      heading=subbibliography,
+      title={Chapitre \i : \csname chap@title@\i\endcsname}
+    ]
+    }
+  }
+\end{document}

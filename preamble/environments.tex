@@ -1,0 +1,30 @@
+% Style théorème (numérotation par chapitre)
+\newtheorem*{theorem}{Théorème}
+\newtheorem*{lemma}{Lemme}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{corollary}{Corollaire}
+
+% Style définition (différent du style théorème)
+\theoremstyle{definition}
+\newtheorem*{definition}{Définition}
+
+\theoremstyle{remark}
+\newtheorem*{example}{Exemple}
+\newtheorem*{remark}{Remarque}
+
+\addto\captionsfrench{\renewcommand{\proofname}{preuve :}}
+
+% Diagrammes
+\newenvironment{diag}[1][column sep=normal, row sep=normal]
+  {\[\begin{tikzcd}[#1]}
+  {\end{tikzcd}\]}
+\tikzcdset{
+    mono/.style={hook, ->},
+    epi/.style={->>},
+    iso/.style={"\sim"{above}},
+}
+
+% Listes (i); (ii); ... 
+\newenvironment{ilist}
+  {\begin{enumerate}[label=(\roman*), left=0pt, itemsep=2pt]}
+  {\end{enumerate}}
