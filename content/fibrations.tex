@@ -1,1 +1,223 @@
 \chapitre{Fibrations}
+
+\noindent Soit $\mathcal{M}$ une variété lisse de dimension $m$. 
+
+\section{Fibrés }
+
+\subsection{Construction d'une fibration par recollement de cartes}
+
+\begin{definition}
+    Soit $\mathcal{F}$ une variété lisse. Une \emph{fibration} au dessus de $\mathcal{M}$, de fibre modèle $\mathcal{F}$ est une application $\pi : \mathcal{E} \to \mathcal{M}$ surjective et lisse telle que pour tout $x\in \mathcal{M}$ existe des difféomorphismes $\Phi : \pi^{-1}(U) \to U \times \mathcal{F}$ où $U$ est un voisinage de $x$, appelés \emph{trivialisations locales} et telles que le diagramme suivant commute 
+    \begin{diag}
+    \pi^{-1}(U)\subset \mathcal{E} \arrow[rr, "\Phi"] \arrow[dr, "\pi"'] & & U\times \mathcal{F} \arrow[dl, ""] \\
+    & U & 
+    \end{diag}
+    Un tel ouvert $U$ de $\mathcal{M}$ est appelé un \emph{ouvert distingué} de $\mathcal{M}$.
+\end{definition}
+
+\begin{definition}
+    Soient $\pi : \mathcal{E} \to \mathcal{M}$ et $\pi': \mathcal{E}' \to \mathcal{M}$ deux fibrations. Un \emph{morphisme de fibrations} est une application lisse $F$ telle que le diagramme suivant commute
+    \begin{diag}
+        \mathcal{E} \arrow[rr, "F"] \arrow[rd, "\pi"'] & & \mathcal{E}' \arrow[ld, "\pi'"]\\
+        & \mathcal{M} 
+    \end{diag} 
+\end{definition}
+
+\begin{definition}
+    Soit $G$ un groupe de Lie. Un \emph{cocycle de transition} sur $\mathcal{M}$, relatif à un atlas $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ et à valeur dans $G$ est une famille de fonctions lisses $g_{\beta\alpha} : U_\alpha \cap U_\beta \to G$ telles que
+    $$g_{\gamma\alpha}(x) = g_{\gamma\beta}(x)g_{\beta\alpha}(x) \quad \forall x \in U_\alpha \cap U_\beta \cap U_\gamma$$
+\end{definition}
+
+\begin{definition}
+    Étant donnés deux cocycles $g_{\alpha\beta} : U_\alpha \cap U_\beta \to G$ et $h_{\alpha\beta}: U_\alpha \cap U_\beta \to H$ relatifs au même atlas et où $G$ et $H$ sont deux groupes de Lie, un \emph{morphisme de cocycles de transition} est un morphisme de groupes de Lie $f: G \to H$ tel que le diagramme suivant commute
+    \begin{diag}
+        {} & G \arrow[dd, "f"]  \\
+        U_\alpha \cap U_\beta \arrow[ru, "g_{\alpha\beta}"] \arrow[rd, "h_{\alpha\beta}"'] & \\
+        & H
+    \end{diag}
+\end{definition}
+
+\begin{proposition}
+    Étant donné un atlas $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ de $\mathcal{M}$, une action lisse $\rho : G\times \mathcal{F} \to \mathcal{F}$ par difféomorphisme d'un groupe de Lie $G$, et un cocycle de transition $g_{\alpha\beta} : U_\alpha \cap U_\beta \to G$, la construction par recollement fournit une fibration $\pi: \mathcal{E} \to \mathcal{M}$ de fibre modèle $\mathcal{F}$ qui fait de l'altas $\mathscr{A}$ un atlas d'ouvert distingués.
+\end{proposition}
+
+\begin{proof}
+On définit $\gamma_{\beta\alpha} : (U_\alpha \cap U_\beta)\times \mathcal{F} \to (U_\alpha \cap U_\beta)\times \mathcal{F}$ par 
+$$\gamma_{\beta\alpha}(x, u) = (x, \rho(g_{\beta\alpha}(x)).u) \quad \forall x \in U_\alpha \cap U_\beta \quad u\in \mathcal{F}$$
+et on pose $\mathcal{E}$ l'espace topologique 
+$$\mathcal{E} = \left(\bigsqcup_{\alpha\in A}U_\alpha \times \mathcal{F}\right)_{\big/\sim}$$
+où $\sim$ est la relation d'équivalence engendrée par 
+$$(x, u) \sim (y, v) \iff \gamma_{\beta\alpha}(x, u) = (y, v) \quad \forall (x, u), (y, v) \in (U_\alpha \cap U_\beta)\times \mathcal{F}$$
+qui est bien définie grâce à la condition de cocycle et où l'union disjointe est munie de la topologie union disjointe et le quotient muni de la topologie quotient.\\
+
+Les projections $\pi_\alpha : U_\alpha \times \mathcal{F} \to U_\alpha$ induisent une application $\pi: \mathcal{E} \to \mathcal{M}$ continue et surjective par construction. \\
+
+L'application $U_\alpha \times \mathcal{F} \to \mathcal{E}$ qui envoie $(x, u)$ sur sa classe d'équivalence est par construction un homéomorphisme sur son image $\pi^{-1}(U_\alpha)$ et notons $\Phi_\alpha : \pi^{-1}(U_\alpha) \to U_\alpha \times \mathcal{F}$ son inverse. Par construction le diagramme suivant commute
+
+\begin{diag}
+    \pi^{-1}(U_\alpha)\subset \mathcal{E} \arrow[rr, "\Phi_\alpha"] \arrow[dr, "\pi"'] & & U_\alpha\times \mathcal{F} \arrow[dl, ""] \\
+    & U_\alpha & 
+    \end{diag}
+
+Soit alors $\mathscr{F} = \{(O_\sigma, \theta_\sigma),\, \sigma\in F\}$ un atlas de cartes de $\mathcal{F}$. Alors l'ensemble $\mathscr{E} = \{(U_\alpha \times O_\sigma,\, \phi_\alpha \times \theta_\sigma),\, \alpha \in A,\sigma \in F\}$ définit alors un atlas lisse sur $\mathcal{E}$ de sorte que les applications $\pi: \mathcal{E} \to \mathcal{M}$ et $\Phi_\alpha: \pi^{-1}(U_\alpha) \to U_\alpha \times \mathcal{F}$ soient lisses. De plus, les difféomorphismes $\Phi_\alpha$ assurent que $\mathcal{E}$ est un espace topologique séparé et sans perte de généralité on peut supposer que les atlas $\mathscr{A}$ et $\mathscr{F}$ sont dénombrables, et donc que l'atlas $\mathscr{E}$ l'est également ce qui assure que $\mathcal{E}$ est un espace topologique à base dénombrable d'ouverts. Donc $\mathcal{E}$ est une variété lisse de dimension $\dim \mathcal{M} + \dim \mathcal{F}$, $\pi: \mathcal{E} \to \mathcal{M}$ une fibration de fibre modèle $\mathcal{F}$ et les $\Phi_\alpha$ des trivialisations locales. \\
+\end{proof}
+
+\subsection{Fibrés principaux}
+
+\begin{definition}
+    Soit $G$ un groupe de Lie. On appelle \emph{fibré principal} sur $\mathcal{M}$ et de groupe structural $G$ et on note $\pi: G\hookrightarrow \mathcal{P} \to \mathcal{M}$, une fibration $\pi : \mathcal{P} \to \mathcal{M}$ de fibre modèle $G$ telle que 
+    \begin{ilist}
+        \item $G$ agit à droite de façon lisse et librement sur $\mathcal{P}$ et transitivement sur chaque fibre $\mathcal{P}_x = \pi^{-1}(x)$.
+        \item toute trivialisation locale $\Phi: \pi^{-1}(U) \to U\times G$ vérifie 
+        $$\Phi(p.g) = \Phi(p).g \quad \forall p \in \pi^{-1}(U), \quad \forall g\in G$$
+    \end{ilist}
+\end{definition}
+
+\begin{definition}
+    Étant donnés deux fibrés principaux $\pi : G \hookrightarrow \mathcal{P} \to \mathcal{M}$ et $\pi' : H \hookrightarrow \mathcal{Q} \to \mathcal{M}$ où $G$ et $H$ sont deux groupes de Lie, un \emph{morphisme de fibrés principaux} et la donnée $(f, F)$ où $f : G \to H$ est un morphisme de groupes de Lie et où $F : \mathcal{P} \to \mathcal{Q}$ est une application lisse telle que le diagramme suivant commute 
+    \begin{diag}
+        \mathcal{P} \arrow[rr, "F"] \arrow[rd, "\pi"'] & & \mathcal{Q} \arrow[ld, "\pi'"] \\
+        & \mathcal{M} &
+    \end{diag}
+    et telle que 
+    $$F(p.g) = F(p).f(g) \quad \forall p\in \mathcal{P}, \quad \forall g\in G$$
+\end{definition}
+
+\begin{proposition}
+    Soient deux cocycles $g_{\alpha\beta} : U_\alpha \cap U_\beta \to G$ et $h_{\alpha\beta}: U_\alpha \cap U_\beta \to H$ relatifs au même atlas et où $G$ et $H$ sont deux groupes de Lie et soient les deux fibrés principaux associés $\pi : G \hookrightarrow \mathcal{P} \to \mathcal{M}$ et $\pi' : H \hookrightarrow \mathcal{Q} \to \mathcal{M}$ respectivement. La donnée d'un morphisme de cocycles de transition $f: G \to H$ entre $g_{\alpha\beta}$ et $h_{\alpha\beta}$ est équivalente à la donnée d'un morphisme de fibrés principaux $(f, F) : \mathcal{P} \to \mathcal{Q}$ au dessus de $\mathcal{M}$.
+\end{proposition}
+
+\begin{proof}
+    Étant donné $f: G\to H$ un morphisme de cocycles de transition, on définit $F: \mathcal{P} \to \mathcal{Q}$ en posant localement
+    $$\Psi_\alpha \circ F \circ \Phi_\alpha^{-1}(x, g) = (x, f(g))$$
+    C'est bien défini sur les intersections $U_\alpha \cap U_\beta$ car
+    \begin{eqnarray*}
+        (\Psi_\beta \circ F \circ \Phi_\beta^{-1}) \circ (\Phi_\beta \circ \Phi_\alpha^{-1})(x, g) &=& (x, f(g_{\beta\alpha}(x))f(g)) \\
+        &=& (x, h_{\beta\alpha}(x)f(g)) \\
+        &=& (\Psi_\beta \circ \Psi_\alpha^{-1}) \circ (\Psi_\alpha \circ F \circ \Phi_\alpha^{-1})(x,g)
+    \end{eqnarray*}
+    Et par construction on a immédiatement $F \circ \pi = \pi'$ et $F(p.g) = F(p).f(g)$ et le fait que $F$ est lisse. Ainsi $(f, F)$ est bien un morphisme de fibrés principaux entre $\mathcal{P}$ et $\mathcal{Q}$.\\
+
+    \noindent Réciproquement, étant donné $(f, F): \mathcal{P} \to \mathcal{Q}$ un morphisme de fibrés principaux et notons $\Phi_\alpha$ les trivialisations locales de $\mathcal{P}$ et $\Psi_\alpha$ les trivialisations locales de $\mathcal{Q}$. Alors sur $U_\alpha \cap U_\beta$ on a 
+    $$(\Psi_\beta \circ F \circ \Phi_\beta^{-1})\circ (\Phi_\beta \circ \Phi_\alpha^{-1}) = (\Psi_\beta \circ \Psi_\alpha^{-1})\circ (\Psi_\alpha  \circ F \circ \Phi_\alpha^{-1})$$
+    Donc d'une part 
+    $$(\Psi_\beta \circ F \circ \Phi_\beta^{-1})\circ (\Phi_\beta \circ \Phi_\alpha^{-1})(x, h) = (x, f(g_{\beta\alpha}(x))f(h))$$
+    et d'autre part
+    $$(\Psi_\beta \circ \Psi_\alpha^{-1})\circ (\Psi_\alpha  \circ F \circ \Phi_\alpha^{-1})(x, h) = (x, h_{\beta\alpha}(x)f(h))$$
+    Donc sur $U_\alpha \cap U_\beta$ on a 
+    $$f \circ g_{\beta\alpha} = h_{\beta\alpha}$$
+    Qui fait de $f: G \to H$ un morphisme de cocycles de transition entre $g_{\alpha\beta}$ et $h_{\alpha\beta}$.
+\end{proof}
+
+\begin{proposition}
+    Soit un atlas $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ de $\mathcal{M}$ et soit un cocycle de transition $g_{\alpha\beta}: U_\alpha \cap U_\beta \to G$, alors la construction par recollement, où $G$ sur lui-même par multiplication à gauche, fournit un fibré principal de groupe structural $G$. \\
+
+    Soit un fibré principal $\pi: G \hookrightarrow \mathcal{P} \to \mathcal{M}$ et soit un atlas $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ d'ouverts distingués de $\mathcal{M}$, alors il existe un unique cocycle $g_{\alpha\beta}: U_\alpha \cap U_\beta \to G$ tel que les fonctions de transitions $\Phi_\beta \circ \Phi_\alpha^{-1}$ sont de la forme 
+    $$\Phi_\beta \circ \Phi_\alpha^{-1}(x, h) = (x, g_{\beta\alpha}(x)h) \quad \forall x\in U_\alpha \cap U_\beta, \quad \forall h\in G$$
+    et tel que le fibré principal $\pi: G \hookrightarrow \mathcal{P} \to \mathcal{M}$ soit isomorphe au fibré construit par recollement à partir du cocycle $g_{\alpha\beta}$.
+\end{proposition}
+
+\begin{proof}
+    La construction par recollement avec $\mathcal{F} = G$ et $\rho(g).h = gh$ fournit une fibration de fibre modèle $G$. Il reste à construire l'action à droite de $G$ sur $\mathcal{E}$ qu'on définit localement par 
+    $$[(x, h)].g = [(x, hg)]$$
+    et qui descend bien au quotient puisque 
+    $$\gamma_{\beta\alpha}(x, hg) = (x, g_{\beta\alpha}(x)hg) = \gamma_{\beta\alpha}(x, h).g$$
+    Cette action est par construction libre et transitive sur chaque fibre et commute avec les trivialisations locales. \\
+
+    \noindent Réciproquement, $\Phi_\beta \circ \Phi_\alpha^{-1}$ commute avec les projection donc est de la forme 
+    $$\Phi_\beta \circ \Phi_\alpha^{-1}(x, h) = (x, f(x, h))$$
+    et le fait que $\Phi(p.g) = \Phi(p).g$ impose que $f(x, hg) = f(x, h)g$. Ainsi on pose $g_{\beta\alpha}(x) = f(x, e)$ et la condition de cocycle découle de 
+    $$\Phi_\gamma \circ \Phi_\alpha^{-1} = (\Phi_\gamma \circ \Phi_\beta^{-1}) \circ (\Phi_\beta \circ \Phi_\alpha^{-1})$$
+    Ainsi par la proposition précédent, $\mathcal{P}$ est isomorphe au fibré principal construit par recollement à partir du cocycle $g_{\alpha\beta}$.
+\end{proof}
+
+\subsection{Fibrés vectoriels}
+
+\begin{definition}
+    Soit $V$ un $\K$-espace vectoriel de dimension finie $k$. Un \emph{fibré vectoriel} au dessus de $\mathcal{M}$ et de fibre modèle $V$ est une fibration $\pi : \mathcal{E} \to \mathcal{M}$ de fibre modèle $V$ et telle que chaque fibre $\mathcal{E}_x = \pi^{-1}(x)$ est munie d'une structure de $\K$-espace vectoriel et telle que les restrictions des trivialisations locales aux fibres $\Phi_{|\mathcal{E}_x} : \mathcal{E}_x \to \{x\} \times V$ sont des applications linéaires sur chaque fibre.
+\end{definition}
+
+\begin{definition}
+    Soient $\pi : \mathcal{E} \to \mathcal{M}$ et $\pi': \mathcal{E}' \to \mathcal{M}$ deux fibrés vectoriels. Un \emph{morphisme de fibrés vectoriels} est un morphisme de fibration $F : \mathcal{E} \to \mathcal{E}'$ tel que 
+    $$F_{|\mathcal{E}_x} : \mathcal{E}_x \to \mathcal{E}_x'$$
+    est une application linéaire. 
+\end{definition}
+
+\begin{proposition}
+    Soit un atlas $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ de $\mathcal{M}$, soit un cocycle de transition $g_{\alpha\beta}: U_\alpha \cap U_\beta \to G$ et soit $\rho : G \to GL(V)$ une représentation de $G$, alors la construction par recollement, où $G$ agit sur $V$ via la représentation $\rho$ fournit un fibré vectoriel. \\
+
+    Soit un fibré vectoriel $\pi :\mathcal{E} \to \mathcal{M}$ et soit $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ un atlas d'ouverts distingués de $\mathcal{M}$, alors il existe un unique cocycle $g_{\alpha\beta} : U_\alpha \cap U_\beta \to GL(V)$ tel que $\mathcal{E}$ est isomorphe au fibré vectoriel construit par recollement à partir de $g_{\alpha\beta}$ et de la représentation fondamentale de $GL(V)$.
+\end{proposition}
+
+\begin{proof}
+    La construction par recollement où $\mathcal{F} = V$ et où $G$ agit sur $V$ via la représentation $\rho$ fourni une fibration $\pi: \mathcal{E} \to \mathcal{M}$. On muni chaque fibre $\mathcal{E}_x$ de l'unique structure de $\K$-espace vectoriel faisant des trivialisations locales des applications linéaires. C'est bien définie puisque les fonctions de transitions $\rho(g_{\alpha\beta}(x)) \in GL(V)$ sont linéaires. \\
+
+    \noindent Réciproquement on définit $g_{\beta\alpha} : U_\alpha \cap U_\beta \to GL(V)$ par 
+    $$g_{\beta\alpha}(x) = \Phi_\beta \circ \Phi_\alpha^{-1}(x,\, .)$$
+    C'est un cocycle puisque 
+    $$\Phi_\gamma \circ \Phi_\alpha^{-1} = (\Phi_\gamma \circ \Phi_\beta^{-1}) \circ (\Phi_\beta \circ \Phi_\alpha^{-1})$$
+    Et l'isomorphisme avec le fibré construit par recollement s'obtient de la même façon que dans le cadre des fibrés principaux.
+\end{proof}
+
+\begin{definition}
+    $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ un atlas d'ouverts distingués de $\mathcal{M}$. Le \emph{fibré tangent}, noté $T\mathcal{M}$, est le fibré vectoriel de fibre modèle $\R^m$ définit par le cocycle $x\mapsto d(\phi_{\beta\alpha})_{\phi_\alpha(x)} \in GL(m, \R)$ et par la représentation fondamentale de $GL(m, \R)$ sur $\R^m$.
+\end{definition}
+
+\begin{definition}
+    Soit $\pi: \mathcal{E}\to \mathcal{M}$ un fibré vectoriel de fibre modèle $V$, alors le \emph{fibré des repères}, noté $GL(V) \hookrightarrow GL(\mathcal{E}) \to \mathcal{M}$ est le fibré principal défini par le cocycle à valeur dans $GL(V)$ canoniquement associé à $\mathcal{E}$. 
+\end{definition}
+
+\begin{definition}
+    Un \emph{fibré de représentation} d'un fibré principal $G \hookrightarrow \mathcal{P} \to \mathcal{M}$ est la donnée d'un fibré vectoriel $\pi : \mathcal{E} \to \mathcal{M}$ et d'un morphisme de fibrés principaux $(\rho, F) : \mathcal{P} \to GL(\mathcal{E})$.
+\end{definition}
+
+\begin{proposition}
+    Soit $G\hookrightarrow \mathcal{P} \to \mathcal{M}$ le fibré principal construit par recollement à partir d'un cocycle $g_{\beta\alpha} : U_\alpha \cap U_\beta \to G$ et soit $\rho : G \to GL(V)$ une représentation de $G$. Alors le fibré vectoriel $\mathcal{E}$ construit par recollement à partir du même cocycle $g_{\alpha\beta}$ et de l'action $\rho$ est associé au fibré principal $\mathcal{P}$.
+\end{proposition}
+
+\begin{proof}
+    Le morphisme de fibrés principaux $(\rho, F): \mathcal{P} \to GL(\mathcal{E})$ est donné au niveau des cocycle par $\rho$ puisque $\rho \circ g_{\alpha\beta}$ est exactement le cocycle de $GL(\mathcal{E})$ par construction. 
+\end{proof}
+
+\begin{proposition}
+    Soit $\pi : \mathcal{E} \to \mathcal{M}$ un fibré vectoriel de fibre modèle $V$. Alors pour tout $x\in \mathcal{M}$ on dispose d'une bijection canonique $GL(V)$-équivariante où $GL(V)$ agit à droite sur $\Iso(V, \mathcal{E}_x)$ par précomposition
+    $$GL(\mathcal{E})_x \simeq \Iso(V, \mathcal{E}_x)$$
+
+    Soit de plus $G \hookrightarrow \mathcal{P} \to \mathcal{M}$ un fibré principal et $(\rho, F) : \mathcal{P} \to GL(\mathcal{E})$ un morphisme de fibrés principaux. Alors la restriction de cette bijection à l'image de $\mathcal{P}_x$ est stable par l'action de $G$ où $G$ agit sur $\Iso(V, \mathcal{E}_x)$ via $\rho$.
+\end{proposition}
+
+\begin{proof}
+    Soit $\Phi: \tau^{-1}(U) \to U\times GL(V)$ une trivialisation locale de $GL(\mathcal{E})$ autour de $x\in \mathcal{M}$ et soit $\Psi: \pi^{-1}(U) \to U\times V$ une trivialisation locale de $\mathcal{E}$. Pour $p\in GL(\mathcal{E})_x$ on note $\Phi(p) = (x, A)$ et on pose 
+    $$e_p = (\Psi_{|\mathcal{E}_x})^{-1}\circ A: V \to \mathcal{E}_x$$
+    Cette définition ne dépend pas du choix des trivialisations locales par définition du cocycle de transition. En effet si $\Psi'$ est une autre trivialisation de $\mathcal{E}$ autour de $x$ alors la trivialisation correspondante $\Phi'$ de $GL(\mathcal{E})$ est donnée par $\Phi'(p) = (x, g(x)A)$ où $g(x) = \Psi'_{|\mathcal{E}_x} \circ \Psi^{-1}_{|\mathcal{E}_x}(x,\, .)$. Et clairement pour $B\in GL(V)$ on a $\Phi(p.B) = (x, AB)$ et alors 
+    $$e_{p.B} = (\Psi_{|\mathcal{E}_x})^{-1}\circ AB = e_p \circ B$$
+    Donc l'application $p\in GL(\mathcal{E})_x \to e_p\in \Iso(V, \mathcal{E}_x)$ est bien $GL(V)$-équivariante. C'est une bijection puisque son inverse est donnée par l'application qui à $e\in \Iso(V, \mathcal{E}_x)$ associe $p = \Phi^{-1}(x, \Psi_{|\mathcal{E}_x}\circ e)$. Cette définition est indépendante du choix des trivialisations locales puisque $\Psi'_{|\mathcal{E}_x} = g(x) \circ \Psi_{|\mathcal{E}_x}$ et 
+    $$\Phi^{-1}(x, \Psi_{|\mathcal{E}_x}\circ e) = \Phi'^{-1}(x, \Psi'_{|\mathcal{E}_x}\circ e)$$
+
+    \noindent De plus, soit $p\in \mathcal{P}_x$ et $g\in G$. On a 
+    $$e_{F(p.g)} = e_{F(p).\rho(g)} = e_{F(p)} \circ \rho(g)$$
+    Ainsi $F(\mathcal{P}_x)$ est stable par $\rho(G)$.
+\end{proof}
+
+\begin{definition}
+    Soient $\pi: \mathcal{E} \to \mathcal{M}$ et $\tau: \mathcal{F} \to \mathcal{M}$ deux fibrés vectoriels de fibre respective $V$ et $W$. Étant donné $\mathscr{A} = \{(U_\alpha, \phi_\alpha), \, \alpha\in A\}$ un atlas d'ouverts distingués de $\mathcal{M}$ relatif à $\mathcal{E}$ et $\mathcal{F}$ on note $g_{\alpha\beta}$ et $h_{\alpha\beta}$ leurs cocycles respectifs.
+    \begin{ilist}
+        \item le \emph{fibré somme directe} de $\mathcal{E}$ et $\mathcal{F}$, noté $\mathcal{E}\oplus \mathcal{F}$, est le fibré vectoriel de fibre modèle $V\oplus W$ donné par la représentation somme directe de $GL(V)\times GL(W)$ dans $GL(V\oplus W)$ et le cocycle $(g_{\alpha\beta}, h_{\alpha\beta})$.
+        \item le \emph{fibré dual} de $\mathcal{E}$, noté $\mathcal{E}^*$, est le fibré vectoriel de fibre modèle $V^*$ donné par la représentation duale de $GL(V)$ dans $GL(V^*)$ et de cocycle $g_{\alpha\beta}$.
+        \item le \emph{fibré produit tensoriel} de $\mathcal{E}$ et $\mathcal{F}$, noté $\mathcal{E}\otimes \mathcal{F}$, est le fibré vectoriel de fibre modèle $V\otimes W$ donné par la représentation produit tensorielle de $GL(V)\times GL(W)$ dans $GL(V\otimes W)$ et le cocycle $(g_{\alpha\beta}, h_{\alpha\beta})$.
+        \item le \emph{fibré produit extérieur} de $\mathcal{E}$ et $\mathcal{F}$, noté $\mathcal{E}\wedge \mathcal{F}$, est le fibré vectoriel de fibre modèle $V\wedge W$ donné par la représentation produit extérieur de $GL(V)\times GL(W)$ dans $GL(V\wedge W)$ et le cocycle $(g_{\alpha\beta}, h_{\alpha\beta})$.
+    \end{ilist}
+\end{definition}
+
+\begin{definition}
+    On définit les fibrés vectoriels suivant à partir du fibré tangent $T\mathcal{M}$ : 
+    \begin{ilist}
+        \item le \emph{fibré cotangent} $T^*\mathcal{M} = (T\mathcal{M})^*$ de fibre modèle $(\R^m)^*$.
+        \item les \emph{fibrés tensoriels} $T^{(r, s)}\mathcal{M} = \otimes^r (T^*\mathcal{M}) \otimes^s (T\mathcal{M})$ de fibre modèle $\otimes^r (\R^m)^* \otimes^s \R^m$.
+        \item les \emph{fibrés extérieurs} $\Lambda^kT^*\mathcal{M}$ de fibre modèle $\Lambda^k (\R^m)^*$ et dont les sections sont les $k$-formes différentielles.
+    \end{ilist}
+\end{definition}
+
+\begin{definition}
+    Une \emph{section} d'un fibré vectoriel $\pi: \mathcal{E} \to \mathcal{M}$ est une application lisse $s : \mathcal{M} \to \mathcal{E}$ telle que $\pi \circ s = \id_{\mathcal{M}}$. On note $\Gamma(\mathcal{E})$ l'ensemble des sections de $\mathcal{E}$. C'est un $\mathcal{C}^\infty(\mathcal{M})$-module. 
+\end{definition}
